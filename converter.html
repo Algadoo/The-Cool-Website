@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ThE CoO0LesT wEbsitE!!1!</title>
+  <style>
+    body {
+      background-color: #111111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 { color: #00FF00; }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: #00FF00;
+      color: white;
+      cursor: pointer;
+    }
+    .converter {
+      margin: 30px auto;
+      width: 300px;
+      padding: 20px;
+      background-color: #1f1f1f;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <h1> The CoO0lEsT WebsiteEEEE!!1!!</h1>
+
+<div class="converter">
+  <h2>Feet → Centimeters</h2>
+  <input id="feet" type="number" placeholder="Enter feet">
+  <button onclick="convertFeetToCm()">Convert</button>
+  <p id="resultFeet"></p>
+
+  <h2>Centimeters → Feet</h2>
+  <input id="cm" type="number" placeholder="Enter cm">
+  <button onclick="convertCmToFeet()">Convert</button>
+  <p id="resultCm"></p>
+
+  <p style="font-size: 16px; margin-top: 10px;">
+    What the fuqq is a kilomETEEERR!🗽🍔 🦅🦅🦅
+  </p>
+</div>
+
+
+  <div class="converter">
+    <h2>Fahrenheit → Celsius</h2>
+    <input id="fahrenheit" type="number" placeholder="Enter °F">
+    <button onclick="convertFtoC()">Convert</button>
+    <p id="resultFtoC"></p>
+  </div>
+
+  <div class="converter">
+    <h2>Celsius → Fahrenheit</h2>
+    <input id="celsius" type="number" placeholder="Enter °C">
+    <button onclick="convertCtoF()">Convert</button>
+    <p id="resultCtoF"></p>
+  </div>
+
+  <script>
+    function convertFtoC() {
+      let f = parseFloat(document.getElementById("fahrenheit").value);
+      if (isNaN(f)) {
+        document.getElementById("resultFtoC").innerText = "Please enter a number!";
+        return;
+      }
+      let c = (f - 32) * 5 / 9;
+      document.getElementById("resultFtoC").innerText = f + "°F = " + c.toFixed(2) + "°C";
+    }
+
+    function convertCtoF() {
+      let c = parseFloat(document.getElementById("celsius").value);
+      if (isNaN(c)) {
+        document.getElementById("resultCtoF").innerText = "Please enter a number!";
+        return;
+      }
+      let f = (c * 9 / 5) + 32;
+      document.getElementById("resultCtoF").innerText = c + "°C = " + f.toFixed(2) + "°F";
+    }
+
+  // --- Body Mass Index (BMI) Calculator ---
+  function calculateBMI() {
+    let weight = parseFloat(document.getElementById("weight").value);
+    let height = parseFloat(document.getElementById("height").value);
+
+    if (isNaN(weight) || isNaN(height) || height <= 0) {
+      document.getElementById("resultBMI").innerText = "Please enter valid numbers!";
+      return;
+    }
+
+    let bmi = weight / ((height / 100) ** 2);
+    let status = "";
+
+    if (bmi < 18.5) status = "Skinny ☠️";
+    else if (bmi < 24.9) status = "u're good my mann 👍";
+    else if (bmi < 29.9) status = "Fattt ahh lmao ☠️";
+    else status = "Gorlock 🗿";
+
+    document.getElementById("resultBMI").innerText =
+      "Your BMI is " + bmi.toFixed(2) + " (" + status + ")";
+  }
+function convertFeetToCm() {
+  let feet = parseFloat(document.getElementById("feet").value);
+  if (isNaN(feet)) {
+    document.getElementById("resultFeet").innerText = "Please enter a number!";
+    return;
+  }
+  let cm = feet * 30.48;
+  document.getElementById("resultFeet").innerText = feet + " ft = " + cm.toFixed(2) + " cm";
+}
+
+function convertCmToFeet() {
+  let cm = parseFloat(document.getElementById("cm").value);
+  if (isNaN(cm)) {
+    document.getElementById("resultCm").innerText = "Please enter a number!";
+    return;
+  }
+  let feet = cm / 30.48;
+  document.getElementById("resultCm").innerText = cm + " cm = " + feet.toFixed(2) + " ft";
+}
+
+  
+</script>
+  <div class="converter">
+    <h2>⚖️ Body Mass Index (BMI) Calculator</h2>
+    <input id="weight" type="number" placeholder="Weight (kg)">
+    <input id="height" type="number" placeholder="Height (cm)">
+    <button onclick="calculateBMI()">Calculate BMI</button>
+    <p id="resultBMI"></p>
+  </div>
+
+</body>
+</html>
